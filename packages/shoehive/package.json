@@ -162,7 +162,7 @@
   },
   "dependencies": {
     "mutative": "^2.0.2",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@microsoft/api-extractor": "^7.60.1",
