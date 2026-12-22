@@ -138,7 +138,10 @@ describe.each(TEMPLATES.map((t) => t.name))('the %s template', (template) => {
     };
     for (const [name, range] of Object.entries(deps)) {
       if (name === 'shoehive') continue;
-      expect(range, name).toBe(expected[name]);
+      // To fix: pnpm --filter create-shoehive sync:templates
+      expect(range, `${name} (run pnpm --filter create-shoehive sync:templates)`).toBe(
+        expected[name],
+      );
     }
   });
 
