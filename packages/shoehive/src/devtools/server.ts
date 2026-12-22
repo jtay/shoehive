@@ -733,11 +733,7 @@ export function createDevtools(host: DevtoolsHost, config: DevtoolsConfig): Devt
       }
       const m = raw as { t?: unknown; token?: unknown } | null | undefined;
       const ok =
-        typeof m === 'object' &&
-        m !== null &&
-        m.t === 'auth' &&
-        typeof m.token === 'string' &&
-        tokenMatches(m.token, config.token);
+        m?.t === 'auth' && typeof m.token === 'string' && tokenMatches(m.token, config.token);
       if (!ok) {
         recordFailure(client.remote, now);
         client.ws.close(

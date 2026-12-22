@@ -18,6 +18,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Types for the oldest supported Node (engines: >=22), so code cannot use newer APIs.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       # Tooling and test dependencies: one PR for every non-major bump.
       dev-dependencies:

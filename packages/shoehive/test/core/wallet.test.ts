@@ -73,7 +73,8 @@ describe('ctx.wallet (ADR 0007)', () => {
     expect(t.state.balance).toBe(700);
     await t.act(0, 'settle');
     expect(await t.wallet.balance('p0')).toBe(1300);
-    expect((t.wallet as MemoryWallet).reservation(backendKey(t, 'b1'))?.state).toBe('committed');
+    if (!(t.wallet instanceof MemoryWallet)) throw new Error('expected the default MemoryWallet');
+    expect(t.wallet.reservation(backendKey(t, 'b1'))?.state).toBe('committed');
     expect(t.walletErrors).toEqual([]);
     await t.verifyReplay();
   });

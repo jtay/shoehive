@@ -7,7 +7,7 @@ import { describeRecovery, POSTGRES_URL, uniqueName } from './recovery';
 // Phase 8 security review (docs/security/review-1.0-platform.md, finding P-10). No server
 // needed: the names are checked before any query.
 describe('postgresStore names', () => {
-  const pool = {} as pg.Pool;
+  const pool = new pg.Pool(); // never connects: the names are checked first
   it('refuses schema and table names Postgres would truncate or cannot hold', () => {
     // 62 bytes: `snapshots` and `sessions` would both become `<prefix>s`.
     expect(() => postgresStore({ pool, tablePrefix: 'x'.repeat(62) })).toThrow(TypeError);

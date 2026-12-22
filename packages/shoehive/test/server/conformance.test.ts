@@ -236,7 +236,8 @@ describe.each(transports)('protocol conformance over %s', (transport) => {
   });
 
   it('closes on repeated protocol violations (4002), no hello (4000) and oversized messages (1009)', async () => {
-    const { client, clock } = await setup(transport, { limits: { maxMessageBytes: 1024 } });
+    const clock = new FakeClock();
+    const { client } = await setup(transport, { clock, limits: { maxMessageBytes: 1024 } });
     const noisy = client();
     await noisy.open();
     for (let i = 0; i < 3; i++) noisy.sendRaw('not json');
@@ -245,7 +246,7 @@ describe.each(transports)('protocol conformance over %s', (transport) => {
 
     const silent = client();
     await silent.open();
-    await (clock as FakeClock).advance(10_000);
+    await clock.advance(10_000);
     await silent.until(() => silent.closed !== null, 'hello timeout');
     expect(silent.closed?.code).toBe(4000);
 

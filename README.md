@@ -2,11 +2,20 @@
 
 **Build multiplayer card, casino, board and party games. You write the rules; Shoehive handles seats, sync, secrets, reconnects and persistence.**
 
-> **Status: v1 is being rebuilt from the ground up.** Nothing on `main` is usable yet. The last 0.x
-> release is tagged `v0.10.0-legacy`. Follow the plan in
-> [RFC 0001](docs/rfc/0001-shoehive-v1-rebuild.md) and the [roadmap](docs/rfc/0001-shoehive-v1-rebuild.md#12-roadmap).
+[Documentation](https://shoehive.jtay.co.uk) ·
+[Quick start](https://shoehive.jtay.co.uk/start/quick-start/) ·
+[Tutorials](https://shoehive.jtay.co.uk/tutorials/tic-tac-toe/)
 
-## What v1 will look like
+```sh
+npm create shoehive@latest my-game
+```
+
+> **Status: v1 release candidate.** Shoehive v1 is a ground-up rebuild
+> ([RFC 0001](docs/rfc/0001-shoehive-v1-rebuild.md)). Until 1.0.0 is out, install it with
+> `npm install shoehive@rc` and create a game with `npm create shoehive@rc`. The last 0.x release
+> is tagged `v0.10.0-legacy`; v1 has no migration path from it.
+
+## A game in one file
 
 ```ts
 import { defineGame, reject } from 'shoehive';
@@ -47,13 +56,15 @@ await createServer({ games: [ticTacToe] }).listen({ port: 3000 });
 
 ## Repository layout
 
-| Path                | What                                                                                                                          |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `packages/shoehive` | The `shoehive` npm package: `shoehive`, `shoehive/server`, `/client`, `/react`, `/cards`, `/testing`, `/devtools`, `/store/*` |
-| `examples/`         | Tic-tac-toe, quiz, blackjack and Texas Hold'em (from Phase 1 onwards)                                                         |
-| `docs/rfc`          | Plans and proposals                                                                                                           |
-| `docs/adr`          | Architecture decision records                                                                                                 |
-| `docs/reference`    | Specifications, starting with the [wire protocol](docs/reference/protocol.md)                                                 |
+| Path                       | What                                                                                                                          |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `packages/shoehive`        | The `shoehive` npm package: `shoehive`, `shoehive/server`, `/client`, `/react`, `/cards`, `/testing`, `/devtools`, `/store/*` |
+| `packages/create-shoehive` | `npm create shoehive`: scaffolds a game server, React app and tests                                                           |
+| `examples/`                | Tic-tac-toe, quiz, blackjack and Texas Hold'em, each with a React app and browser tests                                       |
+| `website/`                 | The documentation site, [shoehive.jtay.co.uk](https://shoehive.jtay.co.uk)                                                    |
+| `docs/rfc`                 | Plans and proposals                                                                                                           |
+| `docs/adr`                 | Architecture decision records                                                                                                 |
+| `docs/reference`           | Specifications, starting with the [wire protocol](docs/reference/protocol.md)                                                 |
 
 ## Contributing
 
