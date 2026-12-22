@@ -46,14 +46,22 @@ async function playHand(pages: Page[], bets: Record<number, number>): Promise<vo
     await expect(page.getByRole('button', { name: 'Bet' })).toBeHidden();
   }
 
-  // Every bet is in, so the round closes early and the cards are dealt.
+  // Every bet is in, so the round closes early and the cards are dealt. While the hand is
+  // on, each bet has left its bankroll. A natural (the player's or the dealer's) settles the
+  // hand at once, so the bankroll may already show the payout, checked below.
   for (const page of pages) {
     await expect(page.getByTestId('dealer-card-1')).toBeVisible();
     for (const i of seats) {
       await expect(page.getByTestId(`bet-${String(i)}`)).toHaveText(String(bets[i]));
-      await expect(page.getByTestId(`bankroll-${String(i)}`)).toHaveText(
-        String(before[i]! - bets[i]!),
-      );
+      const bankroll = page.getByTestId(`bankroll-${String(i)}`);
+      await expect
+        .poll(
+          async () =>
+            (await page.getByRole('status').textContent()) === 'Hand settled' ||
+            Number(await bankroll.textContent()) === before[i]! - bets[i]!,
+          { message: `bankroll ${String(i)} is ${String(before[i]! - bets[i]!)} or settled` },
+        )
+        .toBe(true);
     }
   }
 
