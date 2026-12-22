@@ -81,7 +81,6 @@ export { applyPatch, diff, type JsonPatchOp } from './core/diff';
 export type { Json } from './core/json';
 export type { StandardSchemaV1 } from './core/standard-schema';
 /** Re-exported from Mutative: a plain snapshot of a draft, handy for logging (ADR 0005). */
-// eslint-disable-next-line @typescript-eslint/no-deprecated -- only one overload is deprecated
 export { current } from 'mutative';
 export {
   CLOSE,

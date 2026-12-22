@@ -63,11 +63,11 @@ const optionsSchema = z
     turnMs: z.number().int().positive().default(30_000),
   })
   .refine((o) => o.bigBlind >= o.smallBlind, {
-    message: 'bigBlind must be at least smallBlind',
+    error: 'bigBlind must be at least smallBlind',
     path: ['bigBlind'],
   })
   .refine((o) => o.buyIn >= o.bigBlind, {
-    message: 'buyIn must be at least bigBlind',
+    error: 'buyIn must be at least bigBlind',
     path: ['buyIn'],
   });
 

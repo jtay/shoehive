@@ -286,8 +286,7 @@ function TableScreen({ tableId }: { tableId: string }): ReactNode {
   const raiseValid =
     Number.isInteger(raiseAmount) && raiseAmount >= minTo && raiseAmount <= maxTo && pending === 0;
   const raiseVerb = view.currentBet === 0 ? 'Bet' : 'Raise';
-  const needsRebuy =
-    me !== null && me.stack === 0 && !(betting && me.inHand && !me.folded) && mySeat !== null;
+  const needsRebuy = me?.stack === 0 && !(betting && me.inHand && !me.folded) && mySeat !== null;
 
   const handOver = phase === 'showdown' && view.last !== null;
   const nextHandSeconds = secondsUntil(meta.timers['nextHand'], now);

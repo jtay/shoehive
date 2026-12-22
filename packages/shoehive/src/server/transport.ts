@@ -2,7 +2,6 @@
 // v1 ships a WebSocket transport (`ws`, Node) and an in-memory one for tests.
 
 import type { IncomingMessage, Server as HttpServer } from 'node:http';
-import type { Socket } from 'node:net';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
 
@@ -192,7 +191,11 @@ function refuse(socket: Duplex, status: number): void {
 
 /** True once some listener has answered, upgraded or closed the socket. */
 function claimed(socket: Duplex): boolean {
-  return socket.destroyed || socket.writableEnded || (socket as Socket).bytesWritten > 0;
+  if (socket.destroyed || socket.writableEnded) return true;
+  // An upgrade socket is a net.Socket; bytesWritten counts a response already sent on it.
+  return 'bytesWritten' in socket && typeof socket.bytesWritten === 'number'
+    ? socket.bytesWritten > 0
+    : false;
 }
 
 /** Attaches a WebSocket endpoint to `server`. Returns a function that detaches it. */
